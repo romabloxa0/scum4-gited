@@ -1,0 +1,118 @@
+-- DeathDissolve.lua  (Sonic Robo Blast 2 v2.2.x)
+-- On player death:
+--   1) the player's sprite dissolves (steps of translucency, then hidden)
+--   2) the screen darkens and loses colour (gray overlay)
+--   3) a skull fades in at the centre of the screen
+--
+-- Load:  addfile DeathDissolve.lua   (or put it into a wad/pk3 as LUA_DEATH)
+-- Optional: add your own skull graphic named DSKULL (patch) and it will be
+--           used instead of the built-in pixel-art skull.
+
+-- ---------------------------------------------------------------- settings
+local DELAY       = 2   -- tics after death before the sprite starts dissolving
+local STEP        = 10   -- tics per translucency step (10 steps -> 50 tics)
+local MAX_DARK    = 31   -- max screen darkening, 0..31
+local GRAY_COLOR  = 31   -- palette index of the gray overlay (0 white ... 31 black)
+local GRAY_OVERLAY = true -- set to false if your build draws the overlay solid
+local SKULL_DELAY = 15   -- tics after death before the skull appears
+local SKULL_SIZE  = 4    -- pixel size of the built-in skull (320x200 units)
+local SKULL_PATCH = "DSKULL"
+
+-- ------------------------------------------------------------ skull bitmap
+-- X = bone, o = black (eyes, nose, teeth gaps), . = nothing
+local SKULL = {
+	"....XXXXXXXX....",
+	"..XXXXXXXXXXXX..",
+	".XXXXXXXXXXXXXX.",
+	".XXXXXXXXXXXXXX.",
+	"XXXXXXXXXXXXXXXX",
+	"XXXooooXXooooXXX",
+	"XXXooooXXooooXXX",
+	"XXXooooXXooooXXX",
+	".XXXooXXXXooXXX.",
+	".XXXXXXooXXXXXX.",
+	"..XXXXXooXXXXX..",
+	"...XXXXXXXXXX...",
+	"...XoXoXXoXoX...",
+	"...XoXoXXoXoX...",
+	"....XXXXXXXX....",
+}
+
+-- translucency flags, most transparent first
+local TR = {V_90TRANS, V_80TRANS, V_70TRANS, V_60TRANS, V_50TRANS,
+            V_40TRANS, V_30TRANS, V_20TRANS, V_10TRANS, 0}
+
+-- ------------------------------------------------- sprite dissolve (all players)
+addHook("ThinkFrame", function()
+	for player in players.iterate do
+		local mo = player.mo
+		if player.playerstate == PST_DEAD then
+			player.dd_timer = (player.dd_timer or 0) + 1
+			if mo and mo.valid then
+				local t = player.dd_timer - DELAY
+				local lvl = 0
+				for i = 1, 10 do
+					if t >= i * STEP then lvl = i end
+				end
+				if lvl >= 10 then
+					mo.flags2 = mo.flags2 | MF2_DONTDRAW
+				else
+					mo.frame = (mo.frame & ~FF_TRANSMASK) | (lvl * FF_TRANS10)
+				end
+			end
+		elseif (player.dd_timer or 0) ~= 0 then
+			-- alive again: reset
+			player.dd_timer = 0
+			if mo and mo.valid then
+				mo.flags2 = mo.flags2 & ~MF2_DONTDRAW
+				mo.frame = mo.frame & ~FF_TRANSMASK
+			end
+		end
+	end
+end)
+
+-- ------------------------------------------------------------------ screen
+local function drawSkull(v, flags)
+	if v.patchExists(SKULL_PATCH) then
+		local p = v.cachePatch(SKULL_PATCH)
+		v.draw(160 - (p.width >> 1), 100 - (p.height >> 1), p, flags)
+		return
+	end
+	local x0 = 160 - ((16 * SKULL_SIZE) >> 1)
+	local y0 = 100 - ((#SKULL * SKULL_SIZE) >> 1)
+	for row = 1, #SKULL do
+		local line = SKULL[row]
+		for col = 1, 16 do
+			local ch = string.sub(line, col, col)
+			if ch == "X" then
+				v.drawFill(x0 + (col - 1) * SKULL_SIZE, y0 + (row - 1) * SKULL_SIZE,
+					SKULL_SIZE, SKULL_SIZE, 0 | flags)
+			elseif ch == "o" then
+				v.drawFill(x0 + (col - 1) * SKULL_SIZE, y0 + (row - 1) * SKULL_SIZE,
+					SKULL_SIZE, SKULL_SIZE, 31 | flags)
+			end
+		end
+	end
+end
+
+hud.add(function(v, player)
+	local t = player.dd_timer
+	if not t or t <= 0 then return end
+	
+		S_ChangeMusic('yara', 0, mobj, 0,0,0,0)
+		chatprint('TI PIDOR')
+
+	-- darken
+	v.fadeScreen(0xFF00, min(MAX_DARK, t))
+
+	-- drain the colour: gray overlay getting less transparent
+	if GRAY_OVERLAY then
+		local g = min(7, t >> 2) + 1
+		v.drawFill(0, 0, v.width(), v.height(), GRAY_COLOR | V_NOSCALESTART | TR[g])
+	end
+
+	-- skull in the middle, fading in
+	if t >= SKULL_DELAY then
+		drawSkull(v, V_TRANSLUCENT)
+	end
+end, "game")

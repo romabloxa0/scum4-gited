@@ -1,0 +1,76 @@
+Freeslot
+MT_SCALINU_ICON
+MT_SCALINU_BOX
+S_SCALINU_BOX
+S_SCALINU_ICON1
+S_SCALINU_ICON2
+SPR_TVPS
+
+State S_SCALINU_BOX
+SpriteName TVPS
+SpriteFrame A
+Duration = 2
+Next = S_BOX_FLICKER
+Action = None
+Var1 = 0
+Var2 = 0
+
+Object MT_SCALINU_BOX
+MapThingNum = 2283
+#$Name Scale UP Monitor
+#$Category SCUM Objects
+#$Sprite TVPSA0
+SpawnState = S_SCALINU_BOX
+SeeState = S_NULL
+SeeSound = sfx_none
+PainState = S_SCALINU_BOX
+PainSound = sfx_none
+DeathState = S_BOX_POP1
+DeathSound = sfx_tele2
+SpawnHealth = 1
+ReactionTime = 8
+PainChance = 0
+Speed = 0
+Radius = 18*FRACUNIT
+Height = 40*FRACUNIT
+Mass = 100
+Damage = MT_SCALINU_ICON
+Flags = MF_SOLID|MF_SHOOTABLE|MF_MONITOR
+
+State S_SCALINU_ICON1
+SpriteName TVPS
+SpriteFrame B
+Duration = 18
+Next = S_SCALINU_ICON2
+Action = None
+Var1 = 3
+Var2 = 4
+
+State S_SCALINU_ICON2
+SpriteName TVPS
+SpriteFrame FF_ANIMATE|B
+Duration = 18
+Next = S_NULL
+Action = A_SetScale
+Var1 = FRACUNIT
+Var2 = (1*65536)+1
+
+Object MT_SCALINU_ICON
+MapThingNum = -1
+SpawnState = S_SCALINU_ICON1
+SeeState = S_NULL
+SeeSound = sfx_tele2
+AttackSound = sfx_none
+PainState = S_NULL
+PainSound = sfx_none
+DeathState = S_NULL
+DeathSound = sfx_none
+SpawnHealth = 1
+ReactionTime = 0
+PainChance = 0
+Speed = 2*FRACUNIT
+Radius = 8*FRACUNIT
+Height = 14*FRACUNIT
+Mass = 100
+Damage = 62*FRACUNIT
+Flags = MF_NOBLOCKMAP|MF_NOCLIP|MF_SCENERY|MF_NOGRAVITY|MF_BOXICON

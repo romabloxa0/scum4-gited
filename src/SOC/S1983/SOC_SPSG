@@ -1,0 +1,146 @@
+#Special Springss By WellDoneSnake (Formerly TSDude)
+
+FREESLOT
+MT_SPECIALSPRING1
+MT_SPECIALSPRING2
+MT_SPECIALSPRING3
+S_SPRING_SPAWN
+S_SPRING_BOUNCE1
+S_SPRING_BOUNCE2
+S_SPRING_BOUNCE3
+SPR_SPSG
+sfx_spsg
+
+#================
+#SPECIAL SPRINGS
+#================
+#Springs that allow you to use your jump ability after being launched
+#into the air by them.
+#The first spring object sends you upwards with the same amount of
+#fracunits as a blue spring would.
+#The second one sends you upwards with the same amount of fracunits
+#as a yellow spring would.
+#The latter spring object mocks the upward launching distance of a red
+#spring. 
+
+Thing MT_SPECIALSPRING1
+MapThingNum = 3001
+SpawnState = S_SPRING_SPAWN
+SpawnHealth = 1000
+SeeState = S_SPRING_BOUNCE1
+SeeSound = sfx_None
+ReactionTime = 0
+AttackSound = sfx_None
+PainState = S_NULL
+PainChance = 1
+PainSound = sfx_spsg
+MeleeState = S_NULL
+MissileState = S_NULL
+DeathState = S_NULL
+XDeathState = S_NULL
+DeathSound = sfx_none
+Speed = 0
+Radius = 24*FRACUNIT
+Height = 32*FRACUNIT
+DispOffset = 0
+Mass = 11*FRACUNIT
+Damage = 0
+ActiveSound = sfx_None
+Flags = MF_SPRING|MF_SOLID|MF_RUNSPAWNFUNC
+RaiseState = S_SPRING_BOUNCE1
+
+Thing MT_SPECIALSPRING2
+MapThingNum = 3002
+SpawnState = S_SPRING_SPAWN
+SpawnHealth = 1000
+SeeState = S_SPRING_BOUNCE1
+SeeSound = sfx_None
+ReactionTime = 0
+AttackSound = sfx_None
+PainState = S_NULL
+PainChance = 1
+PainSound = sfx_spsg
+MeleeState = S_NULL
+MissileState = S_NULL
+DeathState = S_NULL
+XDeathState = S_NULL
+DeathSound = sfx_none
+Speed = 0
+Radius = 24*FRACUNIT
+Height = 32*FRACUNIT
+DispOffset = 0
+Mass = 20*FRACUNIT
+Damage = 0
+ActiveSound = sfx_None
+Flags = MF_SPRING|MF_SOLID|MF_RUNSPAWNFUNC
+RaiseState = S_SPRING_BOUNCE1
+
+Thing MT_SPECIALSPRING3
+MapThingNum = 3003
+SpawnState = S_SPRING_SPAWN
+SpawnHealth = 1000
+SeeState = S_SPRING_BOUNCE1
+SeeSound = sfx_None
+ReactionTime = 0
+AttackSound = sfx_None
+PainState = S_NULL
+PainChance = 1
+PainSound = sfx_spsg
+MeleeState = S_NULL
+MissileState = S_NULL
+DeathState = S_NULL
+XDeathState = S_NULL
+DeathSound = sfx_none
+Speed = 0
+Radius = 24*FRACUNIT
+Height = 32*FRACUNIT
+DispOffset = 0
+Mass = 32*FRACUNIT
+Damage = 0
+ActiveSound = sfx_None
+Flags = MF_SPRING|MF_SOLID|MF_RUNSPAWNFUNC
+RaiseState = S_SPRING_BOUNCE1
+
+#======================
+#SPECIAL SPRING STATES
+#======================
+
+#Spring spawnstate
+
+State S_SPRING_SPAWN
+SpriteName = SPSG
+SpriteFrame = A
+Duration = -1
+Next = S_NULL
+Action = None
+Var1 = 0
+Var2 = 0
+
+#Spring bounce state
+
+State S_SPRING_BOUNCE1
+SpriteName = SPSG
+SpriteFrame = D
+Duration = 4
+Next = S_SPRING_BOUNCE2
+Action = A_Pain
+Var1 = 0
+Var2 = 0
+
+State S_SPRING_BOUNCE2
+SpriteName = SPSG
+SpriteFrame = C
+Duration = 1
+Next = S_SPRING_BOUNCE3
+Action = None
+Var1 = 0
+Var2 = 0
+
+State S_SPRING_BOUNCE3
+SpriteName = SPSG
+SpriteFrame = B
+Duration = 1
+Next = S_SPRING_SPAWN
+Action = None
+Var1 = 0
+Var2 = 0

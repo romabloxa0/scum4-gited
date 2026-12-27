@@ -1,0 +1,20 @@
+#### damn prompt script that keeps not working for some reason
+Prompt 1
+NumPages 2
+Page 1
+Tag = STHP
+Name = Steve
+Icon = BIGSTIV
+IconAlign = Left
+TimeToNext = 4*TICRATE
+Lines = 3
+PageText = hello plaer, pls help me colect diamondss
+		#
+Page 2
+Name = Steve
+Icon = BIGSTIV
+IconAlign = Left
+Lines = 3
+TimeToNext = 4*TICRATE
+PageText = their not in ocean so don bother
+		#

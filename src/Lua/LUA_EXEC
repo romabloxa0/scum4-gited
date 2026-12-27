@@ -1,0 +1,6 @@
+addHook("LinedefExecute", function(line, mo, sector)
+	if mo.type == MT_PLAYER
+		P_BlackOw(mo.player)
+		  P_KillMobj(mo)
+	end
+end, "JM_EXPLOD")

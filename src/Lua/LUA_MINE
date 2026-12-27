@@ -1,0 +1,196 @@
+freeslot(
+"MT_DIAMONDCOLLECTIBLE",
+"S_DIAMONDSTATE",
+"SPR_DIAM",
+"SPR_DSRK",
+"MT_DIAMONDSPARK",
+"S_DSRK1",
+"S_DSRK2",
+"S_DSRK3",
+"S_DSRK4",
+"S_DSRK5",
+"S_DSRK6",
+"S_DSRK7",
+"S_DSRK8",
+"sfx_exp",
+"MT_CREEPER",
+"S_CREEPER",
+"SPR_CREP"
+)
+
+mobjinfo[MT_DIAMONDSPARK] = {
+doomednum = -1,
+spawnstate = S_DSRK1,
+seestate = S_NULL,
+spawnhealth = 1000,
+seesound = sfx_none,
+reactiontime = 0,
+raisestate = S_NULL,
+attacksound = sfx_none,
+painstate = S_NULL,
+painchance = 0,
+painsound = sfx_none,
+radius = 32*FRACUNIT,
+height = 32*FRACUNIT,
+mass = 16,
+damage = 0,
+flags = MF_NOBLOCKMAP|MF_NOCLIP|MF_NOGRAVITY|MF_SCENERY
+}
+
+states[S_DSRK1] = {
+sprite = SPR_DSRK,
+frame = 1,
+tics = 1,
+Next = S_DSRK2,
+Var1 = 0,
+Var2 = 0
+}
+
+states[S_DSRK2] = {
+sprite = SPR_DSRK,
+frame = 2,
+tics = 1,
+Next = S_DSRK3,
+Var1 = 0,
+Var2 = 0
+}
+
+states[S_DSRK3] = {
+sprite = SPR_DSRK,
+frame = 3,
+tics = 1,
+Next = S_DSRK4,
+Var1 = 0,
+Var2 = 0
+}
+
+states[S_DSRK4] = {
+sprite = SPR_DSRK,
+frame = 4,
+tics = 1,
+Next = S_DSRK5,
+Var1 = 0,
+Var2 = 0
+}
+
+states[S_DSRK5] = {
+sprite = SPR_DSRK,
+frame = 5,
+tics = 1,
+Next = S_DSRK6,
+Var1 = 0,
+Var2 = 0
+}
+
+states[S_DSRK6] = {
+sprite = SPR_DSRK,
+frame = 6,
+tics = 1,
+Next = S_DSRK7,
+Var1 = 0,
+Var2 = 0
+}
+
+states[S_DSRK7] = {
+sprite = SPR_DSRK,
+frame = 7,
+tics = 1,
+Next = S_DSRK8,
+Var1 = 0,
+Var2 = 0
+}
+
+states[S_DSRK8] = {
+sprite = SPR_DSRK,
+frame = 8,
+tics = 1,
+Next = S_NULL,
+Var1 = 0,
+Var2 = 0
+}
+
+
+sfxinfo[sfx_exp].caption = "minecraft exp" 
+
+mobjinfo[MT_DIAMONDCOLLECTIBLE] = {
+	--$Name minecraft diamond
+	--$Category SCUM Objects
+	--$Sprite DIAMA0
+doomednum = 1610,
+spawnstate = S_DIAMONDSTATE,
+seestate = S_DIAMONDSTATE,
+spawnhealth = 1000,
+painchance = 0,
+deathstate = S_DSRK1,
+deathsound = sfx_exp,
+speed = 0,
+radius = 20*FRACUNIT,
+height = 64*FRACUNIT,
+mass = 100,
+damage = 0,
+flags = MF_SLIDEME|MF_SPECIAL|MF_NOGRAVITY
+}
+
+states[S_DIAMONDSTATE] = {
+sprite = SPR_DIAM,
+frame = 0,
+tics = -1,
+next = S_DIAMONDSTATE,
+var1 = 0,
+var2 = 0
+}
+
+	local diamonds = 0
+	local activateDiamondHud = false;
+	
+	local function drawCounter(v)
+		if (activateDiamondHud)
+			v.drawString(-40,40,"diamonds " + diamonds + " /10", V_SKYMAP)
+		else
+			return nil
+		end
+	end
+	
+-- 	local function drawCounter(v)
+-- 			v.drawString(-40,40,"diamonds " + diamonds + " /6", V_SKYMAP)
+-- 		end
+-- 	end
+
+
+	addHook("MapLoad", function(map)
+			diamonds = 0
+		if (mapheaderinfo[map] and mapheaderinfo[map].mineHud) then
+			activateDiamondHud = true;
+		else
+			activateDiamondHud = false;
+		end
+	end)
+	
+	addHook("TouchSpecial", function(mobj, toucher)
+		if toucher.player and toucher.valid
+			diamonds = $ + 1
+		end
+	end, MT_DIAMONDCOLLECTIBLE)
+	
+	addHook("PlayerThink", function(player)
+		if player.playerstate == PST_DEAD
+			diamonds = 0
+		end
+		
+		if diamonds == 11
+			P_LinedefExecute(6767,mo,sector)
+			
+		elseif diamonds == 5
+			P_LinedefExecute(6969,mo,sector)
+		end
+	end)
+
+
+	hud.add(drawCounter, "game")
+
+
+
+	// make a HARDER OPTIONAL diamond thing in a minecraft stage where there's an optional 
+// button that turns on the epic music and you have to 
+// collect specific amount diamonds in time or else you die!!
+//would be cool to unlock this thing after beating the stage normally lol or js unlock it after collecting the normal diamonds

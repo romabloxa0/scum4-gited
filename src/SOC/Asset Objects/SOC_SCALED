@@ -1,0 +1,76 @@
+Freeslot
+MT_SCALING_ICON
+MT_SCALING_BOX
+S_SCALING_BOX
+S_SCALING_ICON1
+S_SCALING_ICON2
+SPR_TVDS
+
+State S_SCALING_BOX
+SpriteName TVDS
+SpriteFrame A
+Duration = 2
+Next = S_BOX_FLICKER
+Action = None
+Var1 = 0
+Var2 = 0
+
+Object MT_SCALING_BOX
+MapThingNum = 2282
+#$Name Scale DOWN Monitor
+#$Category SCUM Objects
+#$Sprite TVDSA0
+SpawnState = S_SCALING_BOX
+SeeState = S_NULL
+SeeSound = sfx_none
+PainState = S_SCALING_BOX
+PainSound = sfx_none
+DeathState = S_BOX_POP1
+DeathSound = sfx_tele3
+SpawnHealth = 1
+ReactionTime = 8
+PainChance = 0
+Speed = 0
+Radius = 18*FRACUNIT
+Height = 40*FRACUNIT
+Mass = 100
+Damage = MT_SCALING_ICON
+Flags = MF_SOLID|MF_SHOOTABLE|MF_MONITOR
+
+State S_SCALING_ICON1
+SpriteName TVDS
+SpriteFrame B
+Duration = 18
+Next = S_SCALING_ICON2
+Action = None
+Var1 = 3
+Var2 = 4
+
+State S_SCALING_ICON2
+SpriteName TVDS
+SpriteFrame FF_ANIMATE|B
+Duration = 18
+Next = S_NULL
+Action = A_SetScale
+Var1 = FRACUNIT/4
+Var2 = (1*65536)+1
+
+Object MT_SCALING_ICON
+MapThingNum = -1
+SpawnState = S_SCALING_ICON1
+SeeState = S_NULL
+SeeSound = sfx_tele3
+AttackSound = sfx_none
+PainState = S_NULL
+PainSound = sfx_none
+DeathState = S_NULL
+DeathSound = sfx_none
+SpawnHealth = 1
+ReactionTime = 0
+PainChance = 0
+Speed = 2*FRACUNIT
+Radius = 8*FRACUNIT
+Height = 14*FRACUNIT
+Mass = 100
+Damage = 62*FRACUNIT
+Flags = MF_NOBLOCKMAP|MF_NOCLIP|MF_SCENERY|MF_NOGRAVITY|MF_BOXICON

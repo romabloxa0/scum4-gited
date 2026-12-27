@@ -1,0 +1,162 @@
+
+#Dream level objects
+FREESLOT
+MT_TEDDYBEAR
+MT_FRUITS
+S_TEDDYFREDDY
+S_FRUITLESS
+SPR_FRUT
+SPR_TEDD
+
+Object MT_TEDDYBEAR
+MapThingNum = 2226
+#$Name TeddyBear
+#$Category SCUM Objects
+#$Sprite TEDDA0
+SpawnState = S_TEDDYFREDDY
+SeeState = S_NULL
+SpawnHealth = 1
+SeeSound = sfx_none
+ReactionTime = 0
+RaiseState = S_NULL
+AttackSound = sfx_none
+PainState = S_NULL
+PainChance = 2
+PainSound = sfx_none
+MeleeState = S_NULL
+MissileState = S_NULL
+DeathState = S_NULL
+DeathSound = sfx_none
+Speed = 0
+Radius = 128*FRACUNIT
+Height = 96*FRACUNIT
+Mass = 20*FRACUNIT
+Damage = 0
+Flags = MF_NOGRAVITY
+
+State S_TEDDYFREDDY
+SpriteName = TEDD
+SpriteFrame = A
+Duration = 0
+Action = None
+Next = S_NULL
+Var1 = 0
+Var2 = 0
+
+Object MT_FRUITS
+MapThingNum = 2228
+#$Name Fruits
+#$Category SCUM Objects
+#$Sprite FRUTA0
+SpawnState = S_FRUITLESS
+SeeState = S_NULL
+SpawnHealth = 1
+SeeSound = sfx_none
+ReactionTime = 0
+RaiseState = S_NULL
+AttackSound = sfx_none
+PainState = S_NULL
+PainChance = 2
+PainSound = sfx_none
+MeleeState = S_NULL
+MissileState = S_NULL
+DeathState = S_NULL
+DeathSound = sfx_none
+Speed = 0
+Radius = 48*FRACUNIT
+Height = 96*FRACUNIT
+Mass = 20*FRACUNIT
+Damage = 0
+Flags = MF_NOGRAVITY
+
+State S_FRUITLESS
+SpriteName = FRUT
+SpriteFrame = A
+Duration = 0
+Action = None
+Next = S_NULL
+Var1 = 0
+Var2 = 0
+
+
+# Dancing Peanut Butter Jelly Banana
+FREESLOT
+MT_BANANAD
+S_DANCYBANANA
+SPR_BANN
+
+Object MT_BANANAD
+MapThingNum = 2309
+#$Name PBJ Banana
+#$Category SCUM Objects
+#$Sprite BANNA0
+SpawnState = S_DANCYBANANA
+SeeState = S_NULL
+SpawnHealth = 1000
+SeeSound = sfx_none
+ReactionTime = 0
+RaiseState = S_NULL
+AttackSound = sfx_none
+PainState = S_NULL
+PainChance = 2
+PainSound = sfx_none
+MeleeState = S_NULL
+MissileState = S_NULL
+DeathState = S_NULL
+DeathSound = sfx_none
+Speed = 0
+Radius = 48*FRACUNIT
+Height = 96*FRACUNIT
+Mass = 20*FRACUNIT
+Damage = 0
+Flags = MF_NOGRAVITY
+
+State S_DANCYBANANA
+SpriteName = BANN
+SpriteFrame = FF_FULLBRIGHT|FF_ANIMATE|A
+Duration = 0
+Action = None
+Next = S_NULL
+Var1 = 7
+Var2 = 3
+
+# Shrek
+FREESLOT
+MT_SHREEEEEEEK
+S_SHREKSTAND
+SPR_SHRK
+
+Object MT_SHREEEEEEEK
+MapThingNum = 2232
+#$Name SHREK
+#$Category SCUM Objects
+#$Sprite SHRKA0
+SpawnState = S_SHREKSTAND
+SeeState = S_NULL
+SpawnHealth = 1
+SeeSound = sfx_none
+ReactionTime = 0
+RaiseState = S_NULL
+AttackSound = sfx_none
+PainState = S_NULL
+PainChance = 2
+PainSound = sfx_none
+MeleeState = S_NULL
+MissileState = S_NULL
+DeathState = S_NULL
+DeathSound = sfx_none
+Speed = 0
+Radius = 48*FRACUNIT
+Height = 96*FRACUNIT
+Mass = 20*FRACUNIT
+Damage = 0
+Flags = MF_NOGRAVITY
+
+State S_SHREKSTAND
+SpriteName = SHRK
+SpriteFrame = A
+Duration = 0
+Action = None
+Next = S_NULL
+Var1 = 0
+Var2 = 0

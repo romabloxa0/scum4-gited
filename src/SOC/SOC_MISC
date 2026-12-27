@@ -1,0 +1,205 @@
+#Gray Spring + Minecraft stuff
+FREESLOT
+MT_PIRATECLARK
+S_PIRATECLARK
+MT_GRAYSPRING
+S_GRAYSPRING
+S_GRAYSPRING2
+S_GRAYSPRING3
+S_GRAYSPRING4
+S_GRAYSPRING5
+SPR_SPRG
+SPR_PIRE
+sfx_char
+
+Object MT_GRAYSPRING
+MapThingNum = 4006
+#$Name Gray Spring
+#$Category Springs and Fans
+#$Sprite SPRGA0
+SpawnState = S_GRAYSPRING
+SeeState = S_NULL
+SpawnHealth = 1000
+SeeSound = sfx_none
+ReactionTime = 0
+RaiseState = S_GRAYSPRING2
+AttackSound = sfx_none
+PainState = S_NULL
+PainChance = 0
+PainSound = sfx_spring
+MeleeState = S_NULL
+MissileState = S_NULL
+DeathState = S_NULL
+DeathSound = sfx_none
+Speed = 0
+Radius = 20*FRACUNIT
+Height = 16*FRACUNIT
+Mass = 38*FRACUNIT
+Damage = 0
+Flags = MF_SPRING
+
+State S_GRAYSPRING
+SpriteName = SPRG
+SpriteFrame = A
+Duration = -1
+Action = None
+Next = S_NULL
+Var1 = 0
+Var2 = 0
+
+State S_GRAYSPRING2
+SpriteName = SPRG
+SpriteFrame = E
+Duration = 4
+Action = A_Pain
+Next = S_GRAYSPRING3
+Var1 = 0
+Var2 = 0
+
+State S_GRAYSPRING3
+SpriteName = SPRG
+SpriteFrame = D
+Duration = 1
+Action = None
+Next = S_GRAYSPRING4
+Var1 = 0
+Var2 = 0
+
+State S_GRAYSPRING4
+SpriteName = SPRG
+SpriteFrame = C
+Duration = 1
+Action = None
+Next = S_GRAYSPRING5
+Var1 = 0
+Var2 = 0
+
+State S_GRAYSPRING5
+SpriteName = SPRG
+SpriteFrame = B
+Duration = 1
+Action = None
+Next = S_GRAYSPRING
+Var1 = 0
+Var2 = 0
+
+Object MT_PIRATECLARK
+#$Name john back room
+#$Sprite PIREA0
+#$Category SCUM Objects
+MapThingNum = 4099
+SpawnState = S_PIRATECLARK
+SeeState = S_NULL
+SpawnHealth = 1000
+SeeSound = sfx_none
+ReactionTime = 0
+RaiseState = S_PIRATECLARK
+AttackSound = sfx_none
+PainState = S_NULL
+PainChance = 0
+PainSound = sfx_none
+MeleeState = S_NULL
+MissileState = S_NULL
+DeathState = S_NULL
+DeathSound = sfx_none
+Speed = 0
+Radius = 20*FRACUNIT
+Height = 16*FRACUNIT
+Mass = 38*FRACUNIT
+Damage = 0
+Flags = MF_NOBLOCKMAP|MF_NOGRAVITY
+
+State S_PIRATECLARK
+SpriteName = PIRE
+SpriteFrame = A
+Duration = -1
+Action = None
+Next = S_PIRATECLARK
+Var1 = 0
+Var2 = 0
+
+
+## STEVE
+FREESLOT
+MT_MCSTEVE
+S_MINESTEVE1
+S_MINESTEVE2
+S_MINESTEVE3
+S_MINESTEVE4
+S_MINESTEVE5
+S_MINESTEVE6
+S_MINESTEVE7
+S_MINESTEVE8
+SPR_STIV
+
+Object MT_MCSTEVE
+#$Name steve from minecraft
+#$Sprite STIVA0
+#$Category SCUM Objects
+MapThingNum = 1612
+ReactionTime = 8
+SpawnState = S_MINESTEVE1
+SeeState = S_MINESTEVE1
+SpawnHealth = 1
+SeeSound = sfx_none
+Radius = 32*FRACUNIT
+Height = 96*FRACUNIT
+Mass = 0
+Damage = 0
+Flags = MF_NOGRAVITY
+
+State S_MINESTEVE1
+SpriteName = STIV
+SpriteFrame = A
+Duration = -1
+Action = None
+Next = S_MINESTEVE2
+
+State S_MINESTEVE2
+SpriteName = STIV
+SpriteFrame = B
+Duration = 4
+Action = None
+Next = S_MINESTEVE3
+
+State S_MINESTEVE3
+SpriteName = STIV
+SpriteFrame = A
+Duration = 4
+Action = None
+Next = S_MINESTEVE4
+
+State S_MINESTEVE4
+SpriteName = STIV
+SpriteFrame = B
+Duration = 4
+Action = None
+Next = S_MINESTEVE5
+
+State S_MINESTEVE5
+SpriteName = STIV
+SpriteFrame = A
+Duration = 4
+Action = None
+Next = S_MINESTEVE6
+
+State S_MINESTEVE6
+SpriteName = STIV
+SpriteFrame = B
+Duration = 4
+Action = None
+Next = S_MINESTEVE7
+
+State S_MINESTEVE7
+SpriteName = STIV
+SpriteFrame = A
+Duration = 4
+Action = None
+Next = S_MINESTEVE7
+
+State S_MINESTEVE8
+SpriteName = STIV
+SpriteFrame = B
+Duration = 4
+Action = None
+Next = S_MINESTEVE1

@@ -1,0 +1,174 @@
+#MainCFG Start
+
+MainCfg Category
+CustomVersion = ---------------
+TitleMap = 99
+NumDemos = 0
+TitlePicsMode = Old
+TitleScrollSpeed = 48
+IntroToPlay = 1
+SneakerTics = 23*TICRATE
+SPStage_Start = 01
+Gamedata = scum4.dat
+
+
+FREESLOT
+sfx_brk2
+sfx_shotgn
+sfx_nehit
+sfx_nedie
+sfx_nelpr
+sfx_v4hit
+sfx_v4die
+sfx_cam
+sfx_scum
+sfx_v3die
+sfx_v3pain
+SFX_CKAM
+SFX_SIREN
+sfx_egor
+sfx_blon
+sfx_hello
+sfx_pizda
+sfx_exp
+sfx_mcdra
+sfx_mcdrb
+sfx_pist1
+sfx_pist2
+sfx_among
+sfx_tele2
+sfx_tele3
+sfx_strp1
+sfx_strp2
+sfx_strp3
+sfx_cav1
+sfx_cav2
+sfx_cav3
+sfx_cav4
+sfx_cav5
+sfx_cav6
+sfx_cav7
+sfx_cav8
+sfx_cav9
+
+#Clears vanilla data
+
+Clear All
+
+Level 99
+SkyNum = 99
+
+Level 01
+LevelName = Minecraft Stage
+TypeOfLevel = Singleplayer,Co-op,Competition,Race
+NoZone = true
+Act = 0
+Music = MC
+Skynum = 1488
+NoReload = True
+NoVisitNeeded = true
+Lua.mineHud = true
+
+Level 02
+Levelname = West Kanyon
+Music = DUSTY
+Act = 1	
+TypeOfLevel = Singleplayer,Co-op,Competition,Race
+SkyNum = 23
+RecordAttack = true
+LevelSelect = 1
+SkyboxScale = 64
+FlickyList = Bluebird,Chipmunk
+NextLevel = 03
+NoVisitNeeded = true
+
+Level 03
+Levelname = Vs. Heavy Dog
+Subtitle = WOW! SO HYPE!!!! 
+Music = DBOSS
+TypeOfLevel = Singleplayer,Co-op,Competition,Race
+NoZone = true
+SkyNum = 8
+RecordAttack = true
+LevelSelect = 1
+SkyboxScale = 64
+NextLevel = 04
+NoVisitNeeded = true
+
+Level 04
+LevelName = Ice Paradise
+Subtitle = UFS Stage Remake???
+Music = ICE1
+TypeOfLevel = Singleplayer,Co-op,Competition,Race
+SkyNum = 401
+TypeOfLevel = 2D
+RecordAttack = true
+LevelSelect = 1
+SkyboxScale = 64
+FlickyList = Bluebird,Chipmunk
+NextLevel = 05
+NoVisitNeeded = true
+
+Level 05
+LevelName = DIZEL hils
+Subtitle = oh my retros
+Act = 2
+TypeOfLevel = Singleplayer,Co-op
+SkyNum = 1660_01
+Music = DIZEL
+NextLevel = 67
+NoVisitNeeded = true
+SpeedMusic = true
+
+Level 10
+Levelname = Luau Island
+Act = 1
+Music = BESTR
+TypeOfLevel = Singleplayer,Co-op,Competition,Race
+NextLevel = 90
+SkyNum = 136
+RecordAttack = true
+NoVisitNeeded = true
+LevelSelect = 1
+
+Level 50
+LevelName = sigma factory
+Act = 1
+Weather = 2
+Music = SNFC
+Skynum = 6
+NextLevel = 51
+TypeOfLevel = Singleplayer,Co-op,Competition,Race
+
+Level 51
+LevelName = sigma factory
+Act = 2
+Music = SIGMER
+Skynum = 6
+MusicInter = GODGM
+NextLevel = 1
+TypeOfLevel = Singleplayer,Co-op,Competition,Race
+
+Level 67
+Levelname = gggggggggggggggggggg
+Nozone = true
+Act = 0
+Keywords = FOHD
+Music = AAAA
+TypeOfLevel = Singleplayer,Co-op,Competition,Race
+NextLevel = 1100
+SkyNum = 98
+RecordAttack = true
+LevelSelect = 1
+SkyboxScale = 64
+FlickyList = Bluebird,Chipmunk
+#Flicky selection is final.
+NoVisitNeeded = true
+
+Level 90
+LevelName = Retro Blast
+TypeOfLevel = Singleplayer,Co-op,Competition,Race
+Act = 0
+SkyNum = 1880
+Music = RETRO
+NoVisitNeeded = true
